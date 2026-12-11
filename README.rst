@@ -69,6 +69,18 @@ Contributing
 5. Push to the branch (``git push origin my-new-feature``)
 6. Create new Pull Request
 
+Releasing
+---------
+
+Releases are published automatically to PyPI via GitHub Actions
+(``.github/workflows/python-upload.yml``) using PyPI Trusted Publishing (OIDC):
+
+1. Update ``version`` in ``setup.py`` and merge the change to ``main``.
+2. Create and publish a GitHub Release on ``main`` whose tag matches the
+   version in ``setup.py`` (for example, ``1.1`` or ``v1.1``).
+3. The ``Publish to PyPI`` workflow runs lint and tests, builds the sdist and
+   wheel, verifies the metadata and tag, and publishes to PyPI.
+
 Thanks
 ------
 

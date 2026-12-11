@@ -45,5 +45,6 @@ setup(
     long_description=(''.join(
         [open(f).read() for f in ('README.rst',) if os.path.isfile(f)]
     )),
+    long_description_content_type='text/x-rst',
     license='MIT'
 )
