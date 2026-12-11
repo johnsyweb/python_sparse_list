@@ -195,7 +195,7 @@ class TestSparseList:
         sl[Index()] = 7
         assert [1, 2, 7] == sl
 
-    def test_set_to_default_overwrites_value(self):
+    def test_set_to_default_clears_stored_value(self):
         sl = sparse_list.SparseList([1, 2], 0)
         sl[0] = 0
         assert [0, 2] == sl
