@@ -186,6 +186,19 @@ class TestSparseList:
         assert [0, 2] == sl
         assert 1 == sl.population()
 
+    def test_set_negative_index_to_default(self):
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        sl[-1] = 0
+        assert 3 == len(sl)
+        assert [1, 2, 0] == sl
+        assert 2 == sl.population()
+
+    def test_set_slice_to_default_clears_entries(self):
+        sl = sparse_list.SparseList([1, 2, 3, 4], 0)
+        sl[0:2] = [0, 0]
+        assert [0, 0, 3, 4] == sl
+        assert 2 == sl.population()
+
     def test_set_out_of_bounds(self):
         sl = sparse_list.SparseList(1)
         sl[100] = 1
