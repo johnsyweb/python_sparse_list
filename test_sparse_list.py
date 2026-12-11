@@ -180,6 +180,21 @@ class TestSparseList:
             sl[-3] = 9
         assert [1, 2] == sl
 
+    def test_set_float_index_raises_type_error(self):
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        with pytest.raises(TypeError):
+            sl[-1.0] = 7
+        assert [1, 2, 3] == sl
+
+    def test_set_with_dunder_index(self):
+        class Index:
+            def __index__(self):
+                return -1
+
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        sl[Index()] = 7
+        assert [1, 2, 7] == sl
+
     def test_set_to_default_overwrites_value(self):
         sl = sparse_list.SparseList([1, 2], 0)
         sl[0] = 0
