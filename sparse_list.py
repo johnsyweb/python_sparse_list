@@ -13,6 +13,9 @@ cf. Sparse array:
 '''
 
 
+import operator
+
+
 class SparseList(object):
     '''
     This implementation has a similar interface to Python's built-in list but
@@ -44,8 +47,15 @@ class SparseList(object):
             for v, i in enumerate(range(*s)):
                 self.__setitem__(i, value[v])
         except AttributeError:
+            index = operator.index(index)
+            if index < 0:
+                index += self.size
+                if index < 0:
+                    raise IndexError('SparseList assignment index out of range')
             if value != self.default:
                 self.elements[index] = value
+            else:
+                self.elements.pop(index, None)
             self.size = max(index + 1, self.size)
 
     def __getitem__(self, index):

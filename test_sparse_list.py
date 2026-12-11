@@ -164,6 +164,56 @@ class TestSparseList:
         sl = sparse_list.SparseList(1)
         assert sl[1] is None
 
+    def test_set_negative_index(self):
+        sl = sparse_list.SparseList([1, 2], 0)
+        sl[-1] = 9
+        assert [1, 9] == sl
+
+    def test_set_negative_index_at_start(self):
+        sl = sparse_list.SparseList([1, 2], 0)
+        sl[-2] = 9
+        assert [9, 2] == sl
+
+    def test_set_negative_index_out_of_range(self):
+        sl = sparse_list.SparseList([1, 2], 0)
+        with pytest.raises(IndexError):
+            sl[-3] = 9
+        assert [1, 2] == sl
+
+    def test_set_float_index_raises_type_error(self):
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        with pytest.raises(TypeError):
+            sl[-1.0] = 7
+        assert [1, 2, 3] == sl
+
+    def test_set_with_dunder_index(self):
+        class Index:
+            def __index__(self):
+                return -1
+
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        sl[Index()] = 7
+        assert [1, 2, 7] == sl
+
+    def test_set_to_default_clears_stored_value(self):
+        sl = sparse_list.SparseList([1, 2], 0)
+        sl[0] = 0
+        assert [0, 2] == sl
+        assert 1 == sl.population()
+
+    def test_set_negative_index_to_default(self):
+        sl = sparse_list.SparseList([1, 2, 3], 0)
+        sl[-1] = 0
+        assert 3 == len(sl)
+        assert [1, 2, 0] == sl
+        assert 2 == sl.population()
+
+    def test_set_slice_to_default_clears_entries(self):
+        sl = sparse_list.SparseList([1, 2, 3, 4], 0)
+        sl[0:2] = [0, 0]
+        assert [0, 0, 3, 4] == sl
+        assert 2 == sl.population()
+
     def test_set_out_of_bounds(self):
         sl = sparse_list.SparseList(1)
         sl[100] = 1
