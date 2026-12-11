@@ -1,0 +1,62 @@
+name: Update Python versions
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Update Python versions
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, urllib.request
+
+          url = "https://peps.python.org/api/release-cycle.json"
+          with urllib.request.urlopen(url) as resp:
+              cycles = json.load(resp)
+
+          versions = sorted(
+              (v for v, info in cycles.items() if info.get("status") in ("bugfix", "security")),
+              key=lambda v: tuple(int(p) for p in v.split(".")),
+          )
+          assert versions, "No active Python versions found"
+
+          pathlib.Path("ci/python_versions.json").write_text(
+              json.dumps({"python_versions": versions}, indent=2) + "\n"
+          )
+
+          mise = pathlib.Path("mise.toml")
+          mise.write_text(
+              re.sub(r'^python = ".*"$', f'python = "{versions[-1]}"', mise.read_text(), flags=re.M)
+          )
+          PY
+
+      - name: Create or update PR and trigger CI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: chore/update-python-versions
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add ci/python_versions.json mise.toml
+          git commit -m "chore(ci): update supported Python versions"
+          git push --force-with-lease origin "$BRANCH"
+          gh pr view "$BRANCH" >/dev/null 2>&1 || gh pr create \
+            --head "$BRANCH" \
+            --title "chore(ci): update supported Python versions" \
+            --body "Updates \`ci/python_versions.json\` and \`mise.toml\` from https://peps.python.org/api/release-cycle.json."
+          # ponytail: workflow_dispatch runs CI without a PAT; switch to a PAT/GitHub App if branch protection requires pull_request checks
+          gh workflow run python.yml --ref "$BRANCH"
