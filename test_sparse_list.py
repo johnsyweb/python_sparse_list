@@ -168,9 +168,17 @@ class TestSparseList:
         sl = sparse_list.SparseList([1, 2], 0)
         sl[-1] = 9
         assert [1, 9] == sl
+
+    def test_set_negative_index_at_start(self):
+        sl = sparse_list.SparseList([1, 2], 0)
+        sl[-2] = 9
+        assert [9, 2] == sl
+
+    def test_set_negative_index_out_of_range(self):
+        sl = sparse_list.SparseList([1, 2], 0)
         with pytest.raises(IndexError):
             sl[-3] = 9
-        assert [1, 9] == sl
+        assert [1, 2] == sl
 
     def test_set_to_default_overwrites_value(self):
         sl = sparse_list.SparseList([1, 2], 0)
