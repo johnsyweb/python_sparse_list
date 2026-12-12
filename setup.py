@@ -2,7 +2,7 @@ from setuptools import setup
 import json
 import os
 
-version = '1.0'
+version = '1.1'
 github_url = 'https://github.com/johnsyweb/python_sparse_list'
 paj = 'Pete Johns'
 paj_email = 'paj+pypi@johnsy.com'
