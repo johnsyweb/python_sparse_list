@@ -1,1 +1,3 @@
 include ci/python_versions.json
+include README.md
+include LICENSE.txt

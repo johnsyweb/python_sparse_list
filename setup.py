@@ -2,7 +2,7 @@ from setuptools import setup
 import json
 import os
 
-version = '1.1'
+version = '1.1.1'
 github_url = 'https://github.com/johnsyweb/python_sparse_list'
 paj = 'Pete Johns'
 paj_email = 'paj+pypi@johnsy.com'
@@ -43,8 +43,8 @@ setup(
         "Topic :: Utilities",
     ],
     long_description=(''.join(
-        [open(f).read() for f in ('README.rst',) if os.path.isfile(f)]
+        [open(f).read() for f in ('README.md',) if os.path.isfile(f)]
     )),
-    long_description_content_type='text/x-rst',
+    long_description_content_type='text/markdown',
     license='MIT'
 )
