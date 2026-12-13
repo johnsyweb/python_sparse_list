@@ -17,6 +17,10 @@ run = "flake8"
 description = "Run lint and tests (as in CI)"
 depends = ["lint", "test"]
 
+[tasks.docs]
+description = "Build the Sphinx documentation"
+run = "pip install -r docs/requirements.txt && sphinx-build -W -b html docs docs/_build/html"
+
 [tasks.update]
 description = "Update the project after pulling changes"
 depends = ["bootstrap"]

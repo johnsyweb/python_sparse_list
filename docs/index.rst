@@ -1,17 +1,17 @@
-.. Sparse List documentation master file, created by
-   sphinx-quickstart on Wed Sep  4 19:16:04 2013.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
+Sparse List
+===========
 
-Welcome to Sparse List's documentation!
-=======================================
+A list-like container where most values are a default (usually ``None``),
+stored sparsely for memory efficiency.
 
-Contents:
+* `PyPI <https://pypi.org/project/sparse-list/>`_
+* `Source on GitHub <https://github.com/johnsyweb/python_sparse_list>`_
 
 .. toctree::
    :maxdepth: 2
+   :caption: Contents
 
-
+   api
 
 Indices and tables
 ==================
@@ -19,4 +19,3 @@ Indices and tables
 * :ref:`genindex`
 * :ref:`modindex`
 * :ref:`search`
-
