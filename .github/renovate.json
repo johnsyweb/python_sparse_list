@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>johnsyweb/renovate-config"],
+  "packageRules": [
+    {
+      "description": "The update-python-versions workflow owns the Python version in mise.toml",
+      "matchManagers": ["mise"],
+      "matchPackageNames": ["python"],
+      "enabled": false
+    }
+  ]
+}

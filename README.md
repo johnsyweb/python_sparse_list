@@ -55,6 +55,10 @@ mise run bootstrap
 | `mise run docs` | Build the Sphinx docs locally |
 | `mise run update` | Re-run bootstrap after pulling |
 
+## Dependencies
+
+Dependencies and GitHub Actions are updated by [Renovate](https://docs.renovatebot.com/) using the shared [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config) preset, with access and the `require-ci-clean-build` branch ruleset managed in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra). The ruleset requires the `ci` job, which passes only when every supported Python version passes. The supported Python versions themselves are updated monthly by the `update-python-versions` workflow. See [ADR 0001](docs/adr/0001-renovate-for-dependency-updates.md).
+
 ## Contributing
 
 1. Fork the repository
