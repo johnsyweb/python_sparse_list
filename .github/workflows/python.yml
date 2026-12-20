@@ -65,3 +65,16 @@ jobs:
           test-results-${{ matrix.python-version }}.xml
       if: ${{ always() }}
 
+
+  # Stable check name for the branch ruleset: matrix job names change whenever
+  # ci/python_versions.json does, so require this aggregate instead.
+  ci:
+    needs: build
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Require every Python version to pass
+      env:
+        BUILD_RESULT: ${{ needs.build.result }}
+      run: test "$BUILD_RESULT" = "success"
